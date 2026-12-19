@@ -13,8 +13,6 @@ public class customerDAO{
             ps.setString(4, c.getAddress());
             ps.executeUpdate();
             return true;
-        } catch (SQLException e) {
-            throw e;
         }
     }
     public Customer getCustomerById(int id) throws SQLException{
@@ -35,10 +33,6 @@ public class customerDAO{
             }
             }
             return null;
-        }catch(SQLException e){
-            System.out.println("Error retrieving customer: " + e.getMessage());
-            throw e;
         }
-
     }
 }

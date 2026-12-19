@@ -15,9 +15,6 @@ public class AccountDAO {
             pstmt.setString(6, a.getStatus());
             int rowsAffected = pstmt.executeUpdate();
             return rowsAffected > 0;
-        } catch (SQLException e) {
-            System.out.println("Error inserting account: " + e.getMessage());
-            return false;
         }
     }
 
@@ -39,9 +36,16 @@ public class AccountDAO {
                 }
                 return null;
             }
-        } catch (SQLException e) {
-            System.out.println("Error retrieving account: " + e.getMessage());
-            return null;
+        }
+    }
+
+    public boolean updateBalance(long accountNumber,double balance) throws SQLException{
+        String update="update accounts set balance=? where account_number=?";
+        try(Connection con=DBconnection.getconnection();PreparedStatement pstmt=con.prepareStatement(update)){
+            pstmt.setDouble(1,balance);
+            pstmt.setLong(2,accountNumber);
+            int rowsAffected=pstmt.executeUpdate();
+            return rowsAffected==1;
         }
     }
 }

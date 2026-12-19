@@ -1,7 +1,7 @@
 import java.sql.SQLException;
 
 public class TestCustomerDAO {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws SQLException {
         // Customer c1=new Customer(1,"John","9876543210","john@example.com","123 MainSt");
         // customerDAO dao=new customerDAO();
         // try {

@@ -1,6 +1,6 @@
 import java.sql.SQLException;
 public class TestAccountDAO {
-    public static void main(String[] args){
+    public static void main(String[] args) throws SQLException {
 
         BankAccount acc=new BankAccount(1434557890L,3,"SAVINGS",1000.0,"1243","ACTIVE");
         AccountDAO dao=new AccountDAO();
